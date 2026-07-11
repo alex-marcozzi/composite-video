@@ -1,0 +1,6 @@
+.program dac_writer
+
+.wrap_target
+    // auto-pull done 32-bit word from the TX FIFO into the OSR
+    out pins, 5  // shift one bit from the OSR onto an output pin
+.wrap
