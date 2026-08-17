@@ -162,6 +162,11 @@ void fill_frame(uint8_t* frame_buffer, uint8_t* cv_frame, int cv_frame_w, int cv
 // one scanline contains 402 samples
 // each sample is a 5 bit value (0-31)
 // we can send 6 of these values to the PIO at once (30 bits)
+
+// TODO: switch to DMA, which means we won't send here, we'll pack into a different array
+// then, we'll pack those into a big frame, then set up the DMA
+// it works like this: you claim a DMA channel, then each time you want to send a frame
+// you give it the address of the packed bytes array and then start the transfer
 void send_scanline(uint8_t* scanline, PIO pio, uint sm) {
     int shift = 0;
     uint32_t buffer = 0x00000000;  // holds the 30 bits
